@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamMind NG – AI-Powered JAMB & WAEC Prep</title>
+  <meta name="description" content="ExamMind NG uses AI to help Nigerian students prepare for JAMB and WAEC exams with instant explanations, practice questions, and step-by-step answers." />
+  <meta name="keywords" content="JAMB, WAEC, NECO, Nigeria exam prep, AI tutor, past questions, Nigerian students" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ░░ PASTE YOUR ADSENSE CODE HERE AFTER GOOGLE APPROVES YOUR SITE ░░ -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=pub-6857103198981576" crossorigin="anonymous"></script> -->
+
+  <style>
+    :root {
+      --bg:       #0C0F1A;
+      --surface:  #141829;
+      --card:     #1B2035;
+      --border:   rgba(255,255,255,0.07);
+      --blue:     #4F8EF7;
+      --blue-dim: rgba(79,142,247,0.12);
+      --gold:     #F5C842;
+      --gold-dim: rgba(245,200,66,0.12);
+      --green:    #34D399;
+      --red:      #F87171;
+      --red-dim:  rgba(248,113,113,0.12);
+      --text:     #E8EDF8;
+      --muted:    #6B7A9F;
+      --radius:   14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6;
+      min-height: 100vh;
+    }
+    h1,h2,h3 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+    a { color: var(--blue); text-decoration: none; }
+    button { cursor: pointer; font-family: 'Inter', sans-serif; }
+    img { max-width: 100%; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(12,15,26,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; gap: 12px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800;
+      color: var(--text); text-decoration: none;
+    }
+    .nav-logo .dot { color: var(--blue); }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links button {
+      background: none; border: none; color: var(--muted);
+      font-size: 14px; font-weight: 500; padding: 7px 12px; border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links button:hover, .nav-links button.active {
+      color: var(--text); background: var(--card);
+    }
+    .nav-cta {
+      background: var(--blue); color: #fff; border: none;
+      padding: 8px 16px; border-radius: 9px;
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── HOME ── */
+    .hero {
+      padding: 60px 20px 50px;
+      max-width: 600px; margin: 0 auto; text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--blue-dim); color: var(--blue);
+      border: 1px solid rgba(79,142,247,0.25);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 8vw, 52px); font-weight: 800;
+      color: var(--text); margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero p {
+      color: var(--muted); font-size: 16px; max-width: 440px;
+      margin: 0 auto 32px;
+    }
+    .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--blue); color: #fff; border: none;
+      padding: 13px 26px; border-radius: var(--radius);
+      font-size: 15px; font-weight: 600; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-ghost {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 13px 26px; border-radius: var(--radius);
+      font-size: 15px; font-weight: 600; transition: background 0.2s;
+    }
+    .btn-ghost:hover { background: var(--surface); }
+
+    /* Stats row */
+    .stats {
+      display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+      padding: 28px 20px; border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800;
+      color: var(--blue);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Features */
+    .section { padding: 50px 20px; max-width: 700px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 10px;
+    }
+    .section h2 { font-size: clamp(22px, 5vw, 32px); margin-bottom: 32px; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 480px) { .features { grid-template-columns: 1fr; } }
+    .feat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .feat-icon { font-size: 26px; margin-bottom: 10px; }
+    .feat-card h3 { font-size: 15px; margin-bottom: 6px; }
+    .feat-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* Subjects */
+    .subjects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px; margin-top: 24px;
+    }
+    .subj-btn {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 500; color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .subj-btn:hover { border-color: var(--blue); background: var(--blue-dim); }
+    .subj-btn .icon { font-size: 24px; }
+
+    /* ── APP PAGE ── */
+    #app-page { padding: 20px; }
+    .exam-toggle { display: flex; gap: 10px; margin-bottom: 20px; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .exam-btn {
+      flex: 1; padding: 11px; border-radius: var(--radius);
+      border: 1.5px solid var(--border); background: var(--card);
+      color: var(--muted); font-weight: 700; font-size: 15px;
+      font-family: 'Syne', sans-serif; transition: all 0.2s;
+    }
+    .exam-btn.active-jamb { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+    .exam-btn.active-waec { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+
+    /* Quiz card */
+    #quiz-area { max-width: 480px; margin: 0 auto; }
+    .quiz-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .back-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: 13px; font-weight: 600; display: flex; align-items: center; gap:5px;
+    }
+    .score-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 14px; text-align: center;
+    }
+    .score-box .nums { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; }
+    .score-box .lbl { font-size: 11px; color: var(--muted); }
+    .q-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
+      font-size: 15px; line-height: 1.7;
+    }
+    .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .opt-btn {
+      width: 100%; display: flex; align-items: flex-start; gap: 12px;
+      background: transparent; border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px;
+      color: var(--text); text-align: left; font-size: 14px; line-height: 1.5;
+      transition: all 0.18s;
+    }
+    .opt-btn:not(.answered):hover { border-color: var(--blue); background: var(--blue-dim); }
+    .opt-btn.correct { border-color: var(--green); background: rgba(52,211,153,0.12); }
+    .opt-btn.wrong   { border-color: var(--red);   background: var(--red-dim); }
+    .opt-letter {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px;
+      background: var(--surface); display: flex; align-items: center;
+      justify-content: center; font-weight: 700; font-size: 13px; color: var(--muted);
+      transition: all 0.18s;
+    }
+    .opt-btn.correct .opt-letter { background: var(--green); color: #000; }
+    .opt-btn.wrong   .opt-letter { background: var(--red);   color: #fff; }
+    .explanation {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+      font-size: 13px; color: var(--text); line-height: 1.7;
+      margin-bottom: 14px; display: none;
+    }
+    .explanation.show { display: block; }
+    .explanation strong { color: var(--green); font-family: 'Syne', sans-serif; }
+    .explanation.wrong-exp strong { color: var(--red); }
+    .next-btn {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, var(--blue), #3B6FD4);
+      color: #fff; border: none; border-radius: var(--radius);
+      font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+      display: none; transition: opacity 0.2s;
+    }
+    .next-btn.show { display: block; }
+    .next-btn:hover { opacity: 0.88; }
+    .loading-box, .error-box {
+      text-align: center; padding: 48px 20px;
+    }
+    .loading-box p { color: var(--muted); font-size: 14px; margin-top: 14px; }
+    .spinner {
+      width: 36px; height: 36px; border: 3px solid var(--border);
+      border-top-color: var(--blue); border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error-box p { color: var(--red); margin-bottom: 16px; }
+    .retry-btn {
+      background: var(--red-dim); border: 1px solid var(--red);
+      color: var(--red); border-radius: 10px; padding: 10px 22px;
+      font-weight: 600; font-size: 14px;
+    }
+
+    /* Subject selector inside app */
+    #subj-select { max-width: 480px; margin: 0 auto; }
+    #subj-select h2 { font-size: 20px; margin-bottom: 18px; }
+    .subj-grid-app {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .subj-app-btn {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 16px 14px;
+      display: flex; align-items: center; gap: 10px;
+      color: var(--text); font-size: 13px; font-weight: 600;
+      text-align: left; transition: all 0.18s;
+    }
+    .subj-app-btn:hover { border-color: var(--blue); background: var(--blue-dim); }
+
+    /* ── ABOUT ── */
+    #about-page { padding: 40px 20px; max-width: 640px; margin: 0 auto; }
+    #about-page h1 { font-size: 28px; margin-bottom: 8px; }
+    #about-page .lead { color: var(--muted); font-size: 15px; margin-bottom: 32px; }
+    #about-page h2 { font-size: 18px; margin: 28px 0 10px; }
+    #about-page p { color: #B0BBCF; line-height: 1.75; margin-bottom: 12px; }
+    #about-page ul { color: #B0BBCF; padding-left: 20px; line-height: 2; }
+
+    /* ── PRIVACY ── */
+    #privacy-page { padding: 40px 20px; max-width: 640px; margin: 0 auto; }
+    #privacy-page h1 { font-size: 28px; margin-bottom: 8px; }
+    #privacy-page .updated { color: var(--muted); font-size: 13px; margin-bottom: 32px; }
+    #privacy-page h2 { font-size: 17px; margin: 26px 0 8px; }
+    #privacy-page p, #privacy-page li { color: #B0BBCF; line-height: 1.75; margin-bottom: 10px; }
+    #privacy-page ul { padding-left: 20px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 20px;
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+    footer span { color: var(--blue); }
+
+    /* ── ADSENSE SLOT ── */
+    .ad-slot {
+      max-width: 700px; margin: 0 auto 24px;
+      min-height: 90px; background: var(--surface);
+      border: 1px dashed var(--border); border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 12px;
+    }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .fade-up { animation: fadeUp 0.4s ease forwards; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">ExamMind<span class="dot"> NG</span></a>
+  <div class="nav-links">
+    <button onclick="showPage('home')" id="nav-home" class="active">Home</button>
+    <button onclick="showPage('app')"  id="nav-app">Practice</button>
+    <button onclick="showPage('about')" id="nav-about">About</button>
+    <button onclick="showPage('privacy')" id="nav-privacy">Privacy</button>
+  </div>
+  <button class="nav-cta" onclick="showPage('app')">Start Free →</button>
+</nav>
+
+<!-- ═══ HOME PAGE ═══ -->
+<div id="home-page" class="page active">
+
+  <!-- AdSense banner top -->
+  <div class="ad-slot" style="margin:16px auto;">Advertisement</div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">🇳🇬 Built for Nigerian Students</div>
+    <h1>Pass <span>JAMB</span> &amp; WAEC with AI on your side</h1>
+    <p>ExamMind NG generates fresh practice questions and explains every answer in plain English — so you actually understand, not just memorise.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('app')">Practice Now — It's Free</button>
+      <button class="btn-ghost" onclick="showPage('about')">Learn More</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Subjects covered</div></div>
+    <div class="stat"><div class="stat-num">AI</div><div class="stat-label">Step-by-step explanations</div></div>
+    <div class="stat"><div class="stat-num">Free</div><div class="stat-label">No signup needed</div></div>
+    <div class="stat"><div class="stat-num">JAMB &amp; WAEC</div><div class="stat-label">Both exams</div></div>
+  </div>
+
+  <!-- Features -->
+  <div class="section">
+    <div class="section-label">Why ExamMind NG</div>
+    <h2>Not just questions — real understanding</h2>
+    <div class="features">
+      <div class="feat-card">
+        <div class="feat-icon">🤖</div>
+        <h3>AI Explanations</h3>
+        <p>Every wrong (and right) answer gets a clear explanation so you know why, not just what.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📐</div>
+        <h3>All 10 Subjects</h3>
+        <p>Maths, English, Physics, Chemistry, Biology, Economics, Government, Literature, Accounting, Geography.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <h3>Exam-Style Questions</h3>
+        <p>Questions are generated to match the style and difficulty of real JAMB and WAEC papers.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Live Score Tracking</h3>
+        <p>See your correct vs wrong ratio as you practise so you know exactly where you stand.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subjects -->
+  <div class="section" style="padding-top:0">
+    <div class="section-label">Subjects</div>
+    <h2>Pick a subject and start now</h2>
+    <div class="subjects-grid">
+      <button class="subj-btn" onclick="startFromHome('english','JAMB')"><span class="icon">📝</span>English</button>
+      <button class="subj-btn" onclick="startFromHome('maths','JAMB')"><span class="icon">📐</span>Mathematics</button>
+      <button class="subj-btn" onclick="startFromHome('physics','JAMB')"><span class="icon">⚡</span>Physics</button>
+      <button class="subj-btn" onclick="startFromHome('chemistry','JAMB')"><span class="icon">🧪</span>Chemistry</button>
+      <button class="subj-btn" onclick="startFromHome('biology','JAMB')"><span class="icon">🌿</span>Biology</button>
+      <button class="subj-btn" onclick="startFromHome('economics','JAMB')"><span class="icon">📊</span>Economics</button>
+      <button class="subj-btn" onclick="startFromHome('government','JAMB')"><span class="icon">🏛️</span>Government</button>
+      <button class="subj-btn" onclick="startFromHome('literature','WAEC')"><span class="icon">📚</span>Literature</button>
+      <button class="subj-btn" onclick="startFromHome('accounting','WAEC')"><span class="icon">💰</span>Accounting</button>
+      <button class="subj-btn" onclick="startFromHome('geography','WAEC')"><span class="icon">🌍</span>Geography</button>
+    </div>
+  </div>
+
+  <!-- AdSense banner bottom -->
+  <div class="ad-slot">Advertisement</div>
+
+</div><!-- /home-page -->
+
+
+<!-- ═══ APP PAGE ═══ -->
+<div id="app-page" class="page">
+  <div style="max-width:480px;margin:0 auto;padding:20px 20px 0">
+
+    <!-- Subject selector -->
+    <div id="subj-select">
+      <h2>Choose exam &amp; subject</h2>
+      <div class="exam-toggle" style="margin-bottom:16px">
+        <button class="exam-btn active-jamb" id="jamb-btn" onclick="setExam('JAMB')">JAMB</button>
+        <button class="exam-btn" id="waec-btn" onclick="setExam('WAEC')">WAEC</button>
+      </div>
+      <div class="subj-grid-app">
+        <button class="subj-app-btn" onclick="startQuiz('english')">📝 English Language</button>
+        <button class="subj-app-btn" onclick="startQuiz('maths')">📐 Mathematics</button>
+        <button class="subj-app-btn" onclick="startQuiz('physics')">⚡ Physics</button>
+        <button class="subj-app-btn" onclick="startQuiz('chemistry')">🧪 Chemistry</button>
+        <button class="subj-app-btn" onclick="startQuiz('biology')">🌿 Biology</button>
+        <button class="subj-app-btn" onclick="startQuiz('economics')">📊 Economics</button>
+        <button class="subj-app-btn" onclick="startQuiz('government')">🏛️ Government</button>
+        <button class="subj-app-btn" onclick="startQuiz('literature')">📚 Literature</button>
+        <button class="subj-app-btn" onclick="startQuiz('accounting')">💰 Accounting</button>
+        <button class="subj-app-btn" onclick="startQuiz('geography')">🌍 Geography</button>
+      </div>
+    </div>
+
+    <!-- Quiz area -->
+    <div id="quiz-area" style="display:none">
+      <div class="quiz-topbar">
+        <button class="back-btn" onclick="backToSubjects()">← Subjects</button>
+        <div style="text-align:center">
+          <div id="quiz-title" style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700"></div>
+          <div id="quiz-exam-badge" style="font-size:11px;margin-top:3px"></div>
+        </div>
+        <div class="score-box">
+          <div class="nums"><span id="score-correct" style="color:var(--green)">0</span>/<span id="score-total">0</span></div>
+          <div class="lbl">Score</div>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading-box" class="loading-box">
+        <div class="spinner"></div>
+        <p>Generating your question…</p>
+      </div>
+
+      <!-- Error -->
+      <div id="error-box" class="error-box" style="display:none">
+        <p id="error-msg">Something went wrong.</p>
+        <button class="retry-btn" onclick="loadQuestion()">Try Again</button>
+      </div>
+
+      <!-- Question -->
+      <div id="question-box" style="display:none">
+        <div class="q-card fade-up" id="q-text"></div>
+        <div class="options fade-up" id="options-list"></div>
+        <div class="explanation" id="explanation"></div>
+        <button class="next-btn" id="next-btn" onclick="loadQuestion()">Next Question →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- AdSense slot inside app -->
+  <div class="ad-slot" style="margin-top:24px">Advertisement</div>
+</div><!-- /app-page -->
+
+
+<!-- ═══ ABOUT PAGE ═══ -->
+<div id="about-page" class="page">
+  <h1>About ExamMind NG</h1>
+  <p class="lead">AI-powered exam prep built specifically for Nigerian secondary school students.</p>
+
+  <h2>What is ExamMind NG?</h2>
+  <p>ExamMind NG is a free online study tool that uses artificial intelligence to help Nigerian students prepare for JAMB (UTME) and WAEC examinations. Unlike traditional past-question sites, ExamMind NG doesn't just show you the answer — it explains exactly why that answer is correct and why the other options are wrong.</p>
+
+  <h2>Our Mission</h2>
+  <p>Millions of Nigerian students sit JAMB and WAEC exams every year. Many struggle not because they lack intelligence, but because quality tutoring is expensive and not always accessible. ExamMind NG exists to close that gap — putting a knowledgeable AI tutor in every student's pocket, completely free.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>Choose your exam (JAMB or WAEC) and subject</li>
+    <li>The AI generates a fresh, exam-style multiple choice question</li>
+    <li>You pick your answer — instantly see if you're right or wrong</li>
+    <li>A clear explanation helps you understand the concept, not just the answer</li>
+    <li>Your score is tracked as you practise</li>
+  </ul>
+
+  <h2>Subjects covered</h2>
+  <p>English Language, Mathematics, Physics, Chemistry, Biology, Economics, Government, Literature in English, Financial Accounting, and Geography.</p>
+
+  <h2>Our Team</h2>
+  <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;display:flex;align-items:center;gap:16px">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#3B6FD4);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#fff;flex-shrink:0">MR</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--text)">Michael Richard</div>
+        <div style="font-size:12px;color:var(--blue);font-weight:600;margin-top:2px">Founder &amp; Owner</div>
+      </div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;display:flex;align-items:center;gap:16px">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#D4961A);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#000;flex-shrink:0">ZD</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--text)">Zuriel Deima</div>
+        <div style="font-size:12px;color:var(--gold);font-weight:600;margin-top:2px">Co-Owner</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Contact</h2>
+  <p>Have feedback, suggestions, or found a question error? Reach us at: <a href="mailto:hello@examMindng.com">hello@examMindng.com</a></p>
+</div><!-- /about-page -->
+
+
+<!-- ═══ PRIVACY PAGE ═══ -->
+<div id="privacy-page" class="page">
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: June 2026</p>
+
+  <h2>1. Who we are</h2>
+  <p>ExamMind NG ("we", "us", "our") operates the website examMindng.com. This Privacy Policy explains how we handle information when you use our service.</p>
+
+  <h2>2. Information we collect</h2>
+  <p>ExamMind NG does not require you to create an account or provide any personal information to use the app. We do not collect your name, email address, or phone number unless you contact us voluntarily.</p>
+  <p>We may collect anonymous usage data (such as which subjects are most practised) to improve the service. This data cannot identify you personally.</p>
+
+  <h2>3. How we use your information</h2>
+  <ul>
+    <li>To provide and improve the ExamMind NG practice service</li>
+    <li>To understand which features are most helpful to students</li>
+    <li>To show relevant advertisements through Google AdSense</li>
+  </ul>
+
+  <h2>4. Google AdSense &amp; Cookies</h2>
+  <p>We use Google AdSense to display advertisements on this website. Google uses cookies to serve ads based on a user's prior visits to this website or other websites. You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</p>
+  <p>Third-party vendors, including Google, use cookies to serve ads based on prior visits to our site. These cookies enable Google and its partners to serve ads to users based on their visit to our site and other sites on the internet.</p>
+
+  <h2>5. AI-generated content</h2>
+  <p>Practice questions on ExamMind NG are generated by an artificial intelligence model. Questions are generated fresh for each session and are not stored or linked to your identity. The content of questions you answer is sent to the AI service provider (Anthropic) to generate responses, subject to their privacy policy at <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">anthropic.com/privacy</a>.</p>
+
+  <h2>6. Data security</h2>
+  <p>We take reasonable steps to protect our website. However, no internet transmission is 100% secure. We do not store sensitive personal information on our servers.</p>
+
+  <h2>7. Children's privacy</h2>
+  <p>Our service is designed for secondary school students (typically aged 14 and above). We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided personal data, please contact us immediately.</p>
+
+  <h2>8. Changes to this policy</h2>
+  <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated date. Continued use of ExamMind NG after any changes means you accept the updated policy.</p>
+
+  <h2>9. Contact us</h2>
+  <p>Questions about this policy? Email us at <a href="mailto:hello@examMindng.com">hello@examMindng.com</a></p>
+</div><!-- /privacy-page -->
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>© 2026 <span>ExamMind NG</span> · Free AI-Powered JAMB &amp; WAEC Prep</p>
+  <p style="margin-top:6px;font-size:12px">Founded by <span>Michael Richard</span> &amp; <span>Zuriel Deima</span></p>
+  <p style="margin-top:6px">
+    <a href="#" onclick="showPage('home')" style="color:var(--muted);margin:0 8px">Home</a>
+    <a href="#" onclick="showPage('app')"  style="color:var(--muted);margin:0 8px">Practice</a>
+    <a href="#" onclick="showPage('about')" style="color:var(--muted);margin:0 8px">About</a>
+    <a href="#" onclick="showPage('privacy')" style="color:var(--muted);margin:0 8px">Privacy Policy</a>
+  </p>
+</footer>
+
+
+<script>
+// ── Page navigation ───────────────────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  document.getElementById(name + '-page').classList.add('active');
+  document.getElementById('nav-' + name)?.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ── State ─────────────────────────────────────────────────────────────────────
+const SUBJECTS = {
+  english:   { label: 'English Language', icon: '📝' },
+  maths:     { label: 'Mathematics',       icon: '📐' },
+  physics:   { label: 'Physics',           icon: '⚡' },
+  chemistry: { label: 'Chemistry',         icon: '🧪' },
+  biology:   { label: 'Biology',           icon: '🌿' },
+  economics: { label: 'Economics',         icon: '📊' },
+  government:{ label: 'Government',        icon: '🏛️' },
+  literature:{ label: 'Literature',        icon: '📚' },
+  accounting:{ label: 'Accounting',        icon: '💰' },
+  geography: { label: 'Geography',         icon: '🌍' },
+};
+
+let currentExam    = 'JAMB';
+let currentSubject = null;
+let scoreCorrect   = 0;
+let scoreTotal     = 0;
+
+// ── Exam toggle ───────────────────────────────────────────────────────────────
+function setExam(exam) {
+  currentExam = exam;
+  document.getElementById('jamb-btn').className = 'exam-btn' + (exam === 'JAMB' ? ' active-jamb' : '');
+  document.getElementById('waec-btn').className = 'exam-btn' + (exam === 'WAEC' ? ' active-waec' : '');
+}
+
+// ── Start from home page subject grid ────────────────────────────────────────
+function startFromHome(subj, exam) {
+  showPage('app');
+  setExam(exam);
+  startQuiz(subj);
+}
+
+// ── Start quiz ────────────────────────────────────────────────────────────────
+function startQuiz(subj) {
+  currentSubject = subj;
+  scoreCorrect = 0; scoreTotal = 0;
+  updateScore();
+  const s = SUBJECTS[subj];
+  document.getElementById('quiz-title').textContent = s.icon + ' ' + s.label;
+  const badge = document.getElementById('quiz-exam-badge');
+  badge.textContent = currentExam;
+  badge.style.color = currentExam === 'JAMB' ? 'var(--blue)' : 'var(--gold)';
+  document.getElementById('subj-select').style.display = 'none';
+  document.getElementById('quiz-area').style.display   = 'block';
+  loadQuestion();
+}
+
+function backToSubjects() {
+  document.getElementById('subj-select').style.display = 'block';
+  document.getElementById('quiz-area').style.display   = 'none';
+}
+
+function updateScore() {
+  document.getElementById('score-correct').textContent = scoreCorrect;
+  document.getElementById('score-total').textContent   = scoreTotal;
+}
+
+// ── Load question ─────────────────────────────────────────────────────────────
+async function loadQuestion() {
+  document.getElementById('loading-box').style.display  = 'block';
+  document.getElementById('error-box').style.display    = 'none';
+  document.getElementById('question-box').style.display = 'none';
+  document.getElementById('next-btn').classList.remove('show');
+
+  const subLabel = SUBJECTS[currentSubject].label;
+  const prompt = `You are an expert ${currentExam} exam tutor for Nigerian students. Generate a single realistic ${currentExam} past-question-style multiple choice question on ${subLabel}.
+
+Return ONLY a JSON object with no markdown, no backticks, no preamble:
+{"question":"full question text","options":{"A":"option A","B":"option B","C":"option C","D":"option D"},"answer":"A","explanation":"2-4 sentence explanation of why the answer is correct and why the others are wrong, written for a Nigerian secondary school student."}
+
+Rules: 4 plausible options, answer must be A/B/C/D, no LaTeX, no markdown.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data?.error?.message || 'API error');
+    const text = (data.content || []).find(b => b.type === 'text')?.text || '';
+    const clean = text.replace(/```json|```/gi,'').trim();
+    const q = JSON.parse(clean);
+    renderQuestion(q);
+  } catch(e) {
+    document.getElementById('loading-box').style.display = 'none';
+    document.getElementById('error-box').style.display   = 'block';
+    document.getElementById('error-msg').textContent     = e.message || 'Failed to load. Try again.';
+  }
+}
+
+// ── Render question ───────────────────────────────────────────────────────────
+function renderQuestion(q) {
+  document.getElementById('loading-box').style.display  = 'none';
+  document.getElementById('question-box').style.display = 'block';
+  document.getElementById('q-text').textContent = q.question;
+
+  const exp = document.getElementById('explanation');
+  exp.classList.remove('show','wrong-exp');
+  exp.innerHTML = '';
+
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  let answered = false;
+
+  Object.entries(q.options).forEach(([letter, text]) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-letter">${letter}</span><span>${text}</span>`;
+    btn.onclick = () => {
+      if (answered) return;
+      answered = true;
+      scoreTotal++;
+      const isCorrect = letter === q.answer;
+      if (isCorrect) scoreCorrect++;
+      updateScore();
+
+      // Style all options
+      list.querySelectorAll('.opt-btn').forEach(b => b.classList.add('answered'));
+      list.querySelectorAll('.opt-btn').forEach(b => {
+        const l = b.querySelector('.opt-letter').textContent;
+        if (l === q.answer) b.classList.add('correct');
+        else if (l === letter && !isCorrect) b.classList.add('wrong');
+      });
+
+      // Explanation
+      setTimeout(() => {
+        exp.innerHTML = `<strong>${isCorrect ? '✅ Correct!' : `❌ Wrong — Answer is ${q.answer}`}</strong><br><br>${q.explanation}`;
+        if (!isCorrect) exp.classList.add('wrong-exp');
+        exp.classList.add('show');
+        document.getElementById('next-btn').classList.add('show');
+      }, 350);
+    };
+    list.appendChild(btn);
+  });
+}
+</script>
+</body>
+</html>

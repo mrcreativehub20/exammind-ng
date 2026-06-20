@@ -628,29 +628,17 @@ async function loadQuestion() {
   document.getElementById('question-box').style.display = 'none';
   document.getElementById('next-btn').classList.remove('show');
 
-  const subLabel = SUBJECTS[currentSubject].label;
-  const prompt = `You are an expert ${currentExam} exam tutor for Nigerian students. Generate a single realistic ${currentExam} past-question-style multiple choice question on ${subLabel}.
-
-Return ONLY a JSON object with no markdown, no backticks, no preamble:
-{"question":"full question text","options":{"A":"option A","B":"option B","C":"option C","D":"option D"},"answer":"A","explanation":"2-4 sentence explanation of why the answer is correct and why the others are wrong, written for a Nigerian secondary school student."}
-
-Rules: 4 plausible options, answer must be A/B/C/D, no LaTeX, no markdown.`;
-
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/generate-question', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 1000,
-        messages: [{ role: 'user', content: prompt }]
-      })
+      body: JSON.stringify({ subject: currentSubject, exam: currentExam })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data?.error?.message || 'API error');
-    const text = (data.content || []).find(b => b.type === 'text')?.text || '';
-    const clean = text.replace(/```json|```/gi,'').trim();
-    const q = JSON.parse(clean);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'API error');
+    }
+    const q = await res.json();
     renderQuestion(q);
   } catch(e) {
     document.getElementById('loading-box').style.display = 'none';
